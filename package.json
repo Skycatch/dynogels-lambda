@@ -28,10 +28,10 @@
   },
   "license": "MIT",
   "dependencies": {
-    "async": "2.x.x",
+    "async": "^2.6.4",
     "bunyan": "1.x.x",
     "joi": "11.x.x",
-    "lodash": "4.x.x",
+    "lodash": "^4.17.21",
     "uuid": "3.x.x"
   },
   "devDependencies": {
