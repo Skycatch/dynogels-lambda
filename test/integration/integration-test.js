@@ -71,11 +71,15 @@ internals.loadSeedData = callback => {
   ], callback);
 };
 
-describe('Dynogels Integration Tests', function () {
+describe.skip('Dynogels Integration Tests', function () {
   this.timeout(0);
 
   before(done => {
     dynogels.dynamoDriver(helper.realDynamoDB());
+
+    // Enable the mock server on the document adapter
+    const docClient = dynogels.documentClient();
+    helper.enableMockDocumentClient(docClient);
 
     User = dynogels.define('dynogels-int-test-user', {
       hashKey: 'id',

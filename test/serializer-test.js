@@ -296,8 +296,7 @@ describe('Serializer', () => {
 
       const stringSet = docClient.createSet(['Tim', 'Steve', 'Bob']);
 
-      item.names.type.should.eql('String');
-      item.names.values.should.eql(stringSet.values);
+      item.names.should.eql(stringSet);
     });
 
     it('should serialize single string set attribute', () => {
@@ -314,8 +313,7 @@ describe('Serializer', () => {
       const item = serializer.serializeItem(s, { names: 'Tim' });
 
       const stringSet = docClient.createSet(['Tim']);
-      item.names.type.should.eql('String');
-      item.names.values.should.eql(stringSet.values);
+      item.names.should.eql(stringSet);
     });
 
     it('should number set attribute', () => {
@@ -332,8 +330,7 @@ describe('Serializer', () => {
       const item = serializer.serializeItem(s, { scores: [2, 4, 6, 8] });
 
       const numberSet = docClient.createSet([2, 4, 6, 8]);
-      item.scores.type.should.eql('Number');
-      item.scores.values.should.eql(numberSet.values);
+      item.scores.should.eql(numberSet);
     });
 
     it('should single number set attribute', () => {
@@ -350,8 +347,7 @@ describe('Serializer', () => {
       const item = serializer.serializeItem(s, { scores: 2 });
 
       const numberSet = docClient.createSet([2]);
-      item.scores.type.should.eql('Number');
-      item.scores.values.should.eql(numberSet.values);
+      item.scores.should.eql(numberSet);
     });
 
     it('should serialize binary set attribute', () => {
@@ -368,8 +364,7 @@ describe('Serializer', () => {
       const item = serializer.serializeItem(s, { data: ['hello', 'world'] });
 
       const binarySet = docClient.createSet([new Buffer('hello'), new Buffer('world')]);
-      item.data.type.should.eql('Binary');
-      item.data.values.should.eql(binarySet.values);
+      item.data.should.eql(binarySet);
     });
 
     it('should serialize single binary set attribute', () => {
@@ -386,8 +381,7 @@ describe('Serializer', () => {
       const item = serializer.serializeItem(s, { data: 'hello' });
 
       const binarySet = docClient.createSet([new Buffer('hello')]);
-      item.data.type.should.eql('Binary');
-      item.data.values.should.eql(binarySet.values);
+      item.data.should.eql(binarySet);
     });
 
     it('should serialize uuid attribute', () => {
@@ -496,8 +490,7 @@ describe('Serializer', () => {
 
       const stringSet = docClient.createSet(['a', 'b', 'c']);
 
-      item.data.nicks.type.should.eql('String');
-      item.data.nicks.values.should.eql(stringSet.values);
+      item.data.nicks.should.eql(stringSet);
     });
 
 
@@ -640,8 +633,7 @@ describe('Serializer', () => {
 
       const numberSet = docClient.createSet([94, 92, 100]);
       item.scores.Action.should.eql('PUT');
-      item.scores.Value.type.should.eql('Number');
-      item.scores.Value.values.should.eql(numberSet.values);
+      item.scores.Value.should.eql(numberSet);
     });
 
     it('should serialize null value to a DELETE action', () => {
@@ -717,8 +709,7 @@ describe('Serializer', () => {
 
       const stringSet = docClient.createSet(['foo', 'bar']);
       item.names.Action.should.eql('ADD');
-      item.names.Value.type.should.eql('String');
-      item.names.Value.values.should.eql(stringSet.values);
+      item.names.Value.should.eql(stringSet);
     });
 
     it('should serialize delete operations', () => {
@@ -738,13 +729,11 @@ describe('Serializer', () => {
 
       const stringSet = docClient.createSet(['foo', 'bar']);
       item.names.Action.should.eql('DELETE');
-      item.names.Value.type.should.eql('String');
-      item.names.Value.values.should.eql(stringSet.values);
+      item.names.Value.should.eql(stringSet);
 
       const numberSet = docClient.createSet([2, 3]);
       item.ages.Action.should.eql('DELETE');
-      item.ages.Value.type.should.eql('Number');
-      item.ages.Value.values.should.eql(numberSet.values);
+      item.ages.Value.should.eql(numberSet);
     });
   });
 });

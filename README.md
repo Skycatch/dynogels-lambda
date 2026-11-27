@@ -8,7 +8,7 @@ to support a smaller lambda function build.
 * Simplified data modeling and mapping to DynamoDB types
 * Advanced chainable apis for [query](#query) and [scan](#scan) operations
 * Data validation
-* Doesn't install the aws-sdk by default
+* Uses the modular AWS SDK for JavaScript v3
 * Adds native promise support
 * [Autogenerating UUIDs](#uuid)
 * [Global Secondary Indexes](#global-indexes)
@@ -20,30 +20,17 @@ to support a smaller lambda function build.
     npm install dynogels
 
 ## Getting Started
-First, you need to configure the [AWS SDK][2] with your credentials.
+The DynamoDB client uses the AWS SDK v3 default credential provider chain. Set
+the region with `AWS_REGION` or provide a configured DynamoDB client:
 
 ```js
 var dynogels = require('dynogels');
-dynogels.AWS.config.loadFromPath('credentials.json');
+var DynamoDBClient = require('@aws-sdk/client-dynamodb').DynamoDBClient;
+dynogels.dynamoDriver(new DynamoDBClient({ region: 'us-east-1' }));
 ```
 
-When running on EC2 it's recommended to leverage EC2 IAM roles. If you have configured your instance to use IAM roles,
-Vogels will automatically select these credentials for use in your application,
-and you do not need to manually provide credentials in any other format.
-
-```js
-var dynogels = require('dynogels');
-dynogels.AWS.config.update({region: "REGION"}); // region must be set
-```
-
-You can also directly pass in your access key id, secret and region.
-  * It's recommended not to hard-code credentials inside an application.
-  Use this method only for small personal scripts or for testing purposes.
-
-```js
-var dynogels = require('dynogels');
-dynogels.AWS.config.update({accessKeyId: 'AKID', secretAccessKey: 'SECRET', region: "REGION"});
-```
+For local development, profiles, and IAM roles, configure credentials using the
+standard AWS SDK v3 credential provider chain. Avoid hard-coding credentials.
 
 Currently the following region codes are available in Amazon:
 
@@ -285,9 +272,10 @@ of the name you provided when defining the model.
 Account.config({tableName: 'AccountsTable'});
 ```
 
-You can also pass in a custom instance of the aws-sdk DynamoDB client
+You can pass in a custom AWS SDK v3 DynamoDB client:
 ```js
-var dynamodb = new AWS.DynamoDB();
+var DynamoDBClient = require('@aws-sdk/client-dynamodb').DynamoDBClient;
+var dynamodb = new DynamoDBClient({ region: 'us-east-1' });
 Account.config({dynamodb: dynamodb});
 
 // or globally use custom DynamoDB instance
@@ -1216,7 +1204,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 [0]: https://github.com/clarkie/dynogels/tree/master/examples
 [1]: http://nodejs.org
-[2]: http://aws.amazon.com/sdkfornodejs
+[2]: https://aws.amazon.com/sdk-for-javascript/
 [3]: http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html
 [4]: http://aws.typepad.com/aws/2013/05/amazon-dynamodb-parallel-scans-and-other-good-news.html
 [5]: http://aws.amazon.com/dynamodb

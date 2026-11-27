@@ -3,15 +3,13 @@
 const dynogels = require('../index');
 const _ = require('lodash');
 const util = require('util');
-const AWS = dynogels.AWS;
+const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
 const Joi = require('joi');
 const async = require('async');
 
-// AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
-
 // http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html
 
-AWS.config.update({ region: 'us-east-1' });
+dynogels.dynamoDriver(new DynamoDBClient({ region: 'us-east-1' }));
 
 const GameScore = dynogels.define('example-global-index', {
   hashKey: 'userId',

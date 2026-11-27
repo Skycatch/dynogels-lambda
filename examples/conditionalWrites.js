@@ -1,10 +1,10 @@
 'use strict';
 
 const dynogels = require('../index');
-const AWS = dynogels.AWS;
+const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
 const Joi = require('joi');
 
-dynogels.dynamoDriver(new AWS.DynamoDB({
+dynogels.dynamoDriver(new DynamoDBClient({
   endpoint: 'http://localhost:8000',
   region: 'eu-west-1',
 }));

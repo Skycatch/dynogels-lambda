@@ -221,9 +221,7 @@ describe('expressions', () => {
       const stringSet = result.values[':names'];
 
       expect(result.values).to.have.keys([':names']);
-      expect(result.values[':names'].type).eql('String');
-      expect(stringSet.values).to.eql(['tester']);
-      expect(stringSet.type).to.eql('String');
+      expect(stringSet).to.eql(new Set(['tester']));
 
       expect(result.attributeNames).to.eql({
         '#names': 'names'

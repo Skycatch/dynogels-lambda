@@ -382,8 +382,7 @@ describe('table', () => {
       const numberSet = sinon.match(value => {
         const s = docClient.createSet([1, 2, 3]);
 
-        value.type.should.eql('Number');
-        value.values.should.eql(s.values);
+        value.should.eql(s);
 
         return true;
       }, 'NumberSet');

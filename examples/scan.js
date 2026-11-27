@@ -3,11 +3,8 @@
 const dynogels = require('../index');
 const util = require('util');
 const _ = require('lodash');
-const AWS = dynogels.AWS;
 const async = require('async');
 const Joi = require('joi');
-
-AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
 
 const Account = dynogels.define('example-scan', {
   hashKey: 'name',

@@ -5,10 +5,6 @@ const util = require('util');
 const _ = require('lodash');
 const async = require('async');
 const Joi = require('joi');
-const AWS = dynogels.AWS;
-
-AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
-
 const Account = dynogels.define('example-query', {
   hashKey: 'name',
   rangeKey: 'email',

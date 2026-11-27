@@ -2,10 +2,6 @@
 
 const dynogels = require('../index');
 const Joi = require('joi');
-const AWS = dynogels.AWS;
-
-AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
-
 const Product = dynogels.define('example-streaming-Product', {
   hashKey: 'ProductId',
   timestamps: true,

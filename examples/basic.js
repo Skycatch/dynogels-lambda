@@ -3,10 +3,7 @@
 const dynogels = require('../index');
 const _ = require('lodash');
 const util = require('util');
-const AWS = dynogels.AWS;
 const Joi = require('joi');
-
-AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
 
 const Account = dynogels.define('Foobar', {
   hashKey: 'email',

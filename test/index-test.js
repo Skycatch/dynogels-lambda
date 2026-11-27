@@ -1,7 +1,7 @@
 'use strict';
 
 const dynogels = require('../index');
-const AWS = require('aws-sdk');
+const createDynamoClient = require('../lib/dynamoClient');
 const helper = require('./test-helper');
 const Table = require('../lib/table');
 const chai = require('chai');
@@ -104,7 +104,7 @@ describe('dynogels', () => {
     it('should set document client', () => {
       const Account = dynogels.define('Account', { hashKey: 'id' });
 
-      const docClient = new AWS.DynamoDB.DocumentClient(helper.realDynamoDB());
+      const docClient = createDynamoClient(helper.realDynamoDB());
 
       Account.config({ docClient: docClient });
 

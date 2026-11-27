@@ -1,13 +1,14 @@
 'use strict';
 
 const sinon = require('sinon');
-const AWS = require('aws-sdk');
+const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
+const createDynamoClient = require('../lib/dynamoClient');
 const Table = require('../lib/table');
 const _ = require('lodash');
 
 exports.mockDynamoDB = () => {
-  const opts = { endpoint: 'http://dynamodb-local:8000', apiVersion: '2012-08-10' };
-  const db = new AWS.DynamoDB(opts);
+  const opts = { endpoint: 'http://dynamodb-local:8000', region: 'eu-west-1' };
+  const db = new DynamoDBClient(opts);
 
   db.scan = sinon.stub();
   db.putItem = sinon.stub();
@@ -26,12 +27,20 @@ exports.mockDynamoDB = () => {
 };
 
 exports.realDynamoDB = () => {
-  const opts = { endpoint: 'http://localhost:8000', apiVersion: '2012-08-10', region: 'eu-west-1' };
-  return new AWS.DynamoDB(opts);
+  const opts = { endpoint: 'http://localhost:8000', region: 'eu-west-1' };
+  return new DynamoDBClient(opts);
+};
+
+exports.enableMockDocumentClient = (docClient) => {
+  // Stub all the document methods
+  // eslint-disable-next-line global-require
+  const mockServer = require('./mock-dynamodb-server');
+  mockServer.enableForDocumentAdapter(docClient);
+  return docClient;
 };
 
 exports.mockDocClient = () => {
-  const client = new AWS.DynamoDB.DocumentClient({ service: exports.mockDynamoDB() });
+  const client = createDynamoClient(exports.mockDynamoDB());
 
   const operations = [
     'batchGet',
@@ -48,18 +57,10 @@ exports.mockDocClient = () => {
     client[op] = sinon.stub();
   });
 
-  client.service.scan = sinon.stub();
-  client.service.putItem = sinon.stub();
-  client.service.deleteItem = sinon.stub();
-  client.service.query = sinon.stub();
-  client.service.getItem = sinon.stub();
-  client.service.updateItem = sinon.stub();
   client.service.createTable = sinon.stub();
   client.service.describeTable = sinon.stub();
   client.service.updateTable = sinon.stub();
   client.service.deleteTable = sinon.stub();
-  client.service.batchGetItem = sinon.stub();
-  client.service.batchWriteItem = sinon.stub();
 
   return client;
 };

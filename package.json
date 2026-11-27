@@ -24,10 +24,12 @@
     "nosql"
   ],
   "engines": {
-    "node": ">=4"
+    "node": ">=20"
   },
   "license": "MIT",
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
     "async": "^2.6.4",
     "bunyan": "1.x.x",
     "joi": "11.x.x",
@@ -35,7 +37,6 @@
     "uuid": "3.x.x"
   },
   "devDependencies": {
-    "aws-sdk": "2.x.x",
     "chai": "4.x.x",
     "coveralls": "3.x.x",
     "eslint": "2.x.x",

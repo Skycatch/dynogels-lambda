@@ -2,10 +2,7 @@
 
 const dynogels = require('../index');
 const fs = require('fs');
-const AWS = dynogels.AWS;
 const Joi = require('joi');
-
-AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
 
 const BinModel = dynogels.define('example-binary', {
   hashKey: 'name',

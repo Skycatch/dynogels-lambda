@@ -3,10 +3,7 @@
 const dynogels = require('../index');
 const async = require('async');
 const _ = require('lodash');
-const AWS = dynogels.AWS;
 const Joi = require('joi');
-
-AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
 
 const Account = dynogels.define('example-batch-get-account', {
   hashKey: 'email',

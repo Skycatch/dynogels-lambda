@@ -1,12 +1,9 @@
 'use strict';
 
 const dynogels = require('../index');
-const AWS = dynogels.AWS;
 const _ = require('lodash');
 const Joi = require('joi');
 const async = require('async');
-
-AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
 
 const Product = dynogels.define('example-parallel-scan', {
   hashKey: 'id',

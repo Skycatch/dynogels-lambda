@@ -1,13 +1,10 @@
 'use strict';
 
 const dynogels = require('../index');
-const AWS = dynogels.AWS;
 const Joi = require('joi');
 const async = require('async');
 const util = require('util');
 const _ = require('lodash');
-
-AWS.config.loadFromPath(`${process.env.HOME}/.ec2/credentials.json`);
 
 const DynamicModel = dynogels.define('example-dynamic-key', {
   hashKey: 'id',
