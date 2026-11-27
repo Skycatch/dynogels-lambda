@@ -20,18 +20,17 @@ test-integration: lint
 		test/integration/*-test.js
 
 test-cov: lint
-	@node node_modules/.bin/mocha \
-		-r jscoverage \
-		$(TESTSRC)
+	@node_modules/.bin/istanbul cover \
+		--report lcov \
+		node_modules/mocha/bin/mocha.js -- $(TESTSRC)
 
 test-cov-html: lint
-	@node node_modules/.bin/mocha \
-		-r jscoverage \
-		--covout=html \
-		$(TESTSRC)
+	@node_modules/.bin/istanbul cover \
+		--report html \
+		node_modules/mocha/bin/mocha.js -- $(TESTSRC)
 
 coverage: lint
-	@node_modules/.bin/istanbul cover node_modules/mocha/bin/_mocha $(TESTSRC)
+	@node_modules/.bin/istanbul cover node_modules/mocha/bin/mocha.js -- $(TESTSRC)
 	@node_modules/.bin/istanbul check-coverage
 
 test-io: lint
